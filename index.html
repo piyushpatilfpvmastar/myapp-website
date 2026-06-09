@@ -1,41 +1,50 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>AI App Lock - अधिकृत वेबसाइट</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI App Lock Official Website</title>
     <style>
-        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f4f4f9; }
-        #chat-container { width: 100%; max-width: 400px; margin: 20px auto; background: white; padding: 15px; border-radius: 10px; border: 1px solid #ccc; }
-        #chat-box { height: 200px; overflow-y: scroll; border: 1px solid #ddd; margin-bottom: 10px; padding: 5px; text-align: left; }
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            padding: 20px; 
+            background-color: #f0f2f5; 
+            margin: 0;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: auto; 
+            background: #ffffff; 
+            padding: 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+        }
+        h1 { color: #333; }
+        .chat-frame { 
+            margin-top: 20px; 
+            border: none;
+            border-radius: 8px;
+        }
     </style>
 </head>
 <body>
 
-    <h1>AI App Lock</h1>
-    <p>आमच्या AI बॉटशी चॅट करा!</p>
+    <div class="container">
+        <h1>AI App Lock</h1>
+        <p>Interact with our smart AI assistant below.</p>
 
-    <div id="chat-container">
-        <div id="chat-box"></div>
-        <input type="text" id="user-input" placeholder="काहीतरी विचारा...">
-        <button onclick="getAIResponse()">पाठवा</button>
+        <div class="chat-wrapper">
+            <iframe
+                src="https://piiyushpatiil-my-ai-bot.hf.space"
+                class="chat-frame"
+                width="100%"
+                height="500px"
+            ></iframe>
+        </div>
+        
+        <p style="margin-top: 20px; color: #666;">© 2026 AI App Lock. All rights reserved.</p>
     </div>
 
-    <script>
-        const brain = {
-            "लॉक": "ॲप लॉक वापरून तुम्ही फोन सुरक्षित ठेवू शकता.",
-            "नमस्कार": "नमस्कार! मी तुमचा AI असिस्टंट आहे.",
-            "default": "मला हे समजले नाही, पण मी शिकत आहे!"
-        };
-
-        function getAIResponse() {
-            let input = document.getElementById('user-input').value.toLowerCase();
-            let chatBox = document.getElementById('chat-box');
-            chatBox.innerHTML += "<p><b>तुम्ही:</b> " + input + "</p>";
-            
-            let response = brain[input] || brain["default"];
-            chatBox.innerHTML += "<p><b>AI:</b> " + response + "</p>";
-            document.getElementById('user-input').value = "";
-        }
-    </script>
 </body>
 </html>

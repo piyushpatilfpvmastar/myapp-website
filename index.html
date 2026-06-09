@@ -2,42 +2,40 @@
 <html lang="mr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI App Lock - सुरक्षितता आता तुमच्या हातात</title>
+    <title>AI App Lock - अधिकृत वेबसाइट</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; margin: 0; padding: 0; background-color: #f4f4f9; }
-        header { background-color: #2c3e50; color: white; padding: 2rem 0; }
-        .container { padding: 20px; }
-        .features { text-align: left; display: inline-block; margin-top: 20px; }
-        .download-btn { display: inline-block; padding: 15px 30px; font-size: 20px; background-color: #27ae60; color: white; border-radius: 50px; text-decoration: none; margin-top: 30px; }
-        .download-btn:hover { background-color: #219150; }
-        footer { margin-top: 50px; padding: 20px; color: #7f8c8d; }
+        body { font-family: sans-serif; text-align: center; padding: 20px; background: #f4f4f9; }
+        #chat-container { width: 100%; max-width: 400px; margin: 20px auto; background: white; padding: 15px; border-radius: 10px; border: 1px solid #ccc; }
+        #chat-box { height: 200px; overflow-y: scroll; border: 1px solid #ddd; margin-bottom: 10px; padding: 5px; text-align: left; }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>AI App Lock</h1>
-        <p>तुमच्या फोनमधील सर्व ॲप्सना AI च्या मदतीने सुरक्षित ठेवा!</p>
-    </header>
+    <h1>AI App Lock</h1>
+    <p>आमच्या AI बॉटशी चॅट करा!</p>
 
-    <div class="container">
-        <h2>ॲपची खास वैशिष्ट्ये:</h2>
-        <div class="features">
-            <ul>
-                <li>✅ AI आधारित फेस आणि फिंगरप्रिंट लॉक</li>
-                <li>✅ गॅलरी आणि खाजगी ॲप्ससाठी विशेष सुरक्षा</li>
-                <li>✅ ॲप क्रॅश कव्हर मेसेजची सुविधा</li>
-                <li>✅ बॅटरी आणि मेमरीसाठी हलके (Lightweight)</li>
-            </ul>
-        </div>
-        <br>
-        <a href="#" class="download-btn">APK डाऊनलोड करा</a>
+    <div id="chat-container">
+        <div id="chat-box"></div>
+        <input type="text" id="user-input" placeholder="काहीतरी विचारा...">
+        <button onclick="getAIResponse()">पाठवा</button>
     </div>
 
-    <footer>
-        <p>© 2026 AI App Lock Inc. सर्व हक्क सुरक्षित.</p>
-    </footer>
+    <script>
+        const brain = {
+            "लॉक": "ॲप लॉक वापरून तुम्ही फोन सुरक्षित ठेवू शकता.",
+            "नमस्कार": "नमस्कार! मी तुमचा AI असिस्टंट आहे.",
+            "default": "मला हे समजले नाही, पण मी शिकत आहे!"
+        };
 
+        function getAIResponse() {
+            let input = document.getElementById('user-input').value.toLowerCase();
+            let chatBox = document.getElementById('chat-box');
+            chatBox.innerHTML += "<p><b>तुम्ही:</b> " + input + "</p>";
+            
+            let response = brain[input] || brain["default"];
+            chatBox.innerHTML += "<p><b>AI:</b> " + response + "</p>";
+            document.getElementById('user-input').value = "";
+        }
+    </script>
 </body>
 </html>

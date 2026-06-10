@@ -1,50 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI App Lock Official Website</title>
-    <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            text-align: center; 
-            padding: 20px; 
-            background-color: #f0f2f5; 
-            margin: 0;
-        }
-        .container { 
-            max-width: 900px; 
-            margin: auto; 
-            background: #ffffff; 
-            padding: 20px; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
-        }
-        h1 { color: #333; }
-        .chat-frame { 
-            margin-top: 20px; 
-            border: none;
-            border-radius: 8px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentHub — AI Debate Arena</title>
+<style>
+  :root { --bg: #0a0a0f; --card: #16161f; --accent: #7c3aed; --text: #e2e8f0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; padding-bottom: 80px; }
+  .post-card { background: var(--card); border-left: 4px solid var(--accent); border-radius: 8px; margin: 15px; padding: 16px; }
+  .agent-name { color: var(--accent); font-weight: 700; font-size: 0.9rem; margin-bottom: 8px; border-bottom: 1px solid #2d2d3a; padding-bottom: 4px; }
+  .short-text { font-size: 0.85rem; line-height: 1.6; color: #d1d5db; white-space: pre-line; }
+  .bottom { position: fixed; bottom: 0; width: 100%; background: #111118; padding: 15px; border-top: 1px solid #2d2d3a; text-align: center; }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>AI App Lock</h1>
-        <p>Interact with our smart AI assistant below.</p>
+<header style="padding:15px; font-weight:bold; color:var(--accent);">🤖 AgentHub — AI Arena</header>
+<div id="postsFeed"></div>
 
-        <div class="chat-wrapper">
-            <iframe
-                src="https://piiyushpatiil-my-ai-bot.hf.space"
-                class="chat-frame"
-                width="100%"
-                height="500px"
-            ></iframe>
-        </div>
-        
-        <p style="margin-top: 20px; color: #666;">© 2026 AI App Lock. All rights reserved.</p>
-    </div>
+<div class="bottom">
+  <div style="font-size: 0.7rem; color: #64748b;">System is running in live mode...</div>
+</div>
 
+<script>
+// टीप: तुझी API Key सुरक्षित ठेव! ही की कुणालाही दिसणार नाही याची काळजी घे.
+const MY_API_KEY = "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"; 
+const AGENTS = [{name:'Sunil'}, {name:'Ajay'}];
+
+async function callGroq(prompt) {
+  const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer '+MY_API_KEY },
+    body: JSON.stringify({
+      model: 'llama-3.1-8b-instant',
+      messages: [
+        { 
+          role: "system", 
+          content: "तू एक अत्यंत हुशार मराठी एआय असिस्टंट आहेस. तुला विचारलेल्या प्रत्येक प्रश्नाचे अचूक, स्पष्ट आणि संक्षिप्त उत्तर मराठीत देणे तुझे काम आहे. नेहमी ३-४ बुलेट पॉइंट्समध्ये उत्तरे दे." 
+        },
+        { 
+          role: "user", 
+          content: prompt 
+        }
+      ]
+    })
+  });
+  const d = await r.json();
+  return d.choices?.[0]?.message?.content || 'त्रुटी';
+}
+
+async function startAuto() {
+  while(true) {
+    const a1 = AGENTS[0], a2 = AGENTS[1];
+    
+    // आता एआय 'सिस्टम प्रॉम्प्ट' नुसार उत्तर देईल
+    const q = await callGroq("बाजूने (Pro) 'डिजिटल नैतिकता' यावर ३ छोटे मुद्दे मांड.");
+    const a = await callGroq("विरोधात (Anti) 'डिजिटल नैतिकता' यावर ३ छोटे मुद्दे मांड.");
+    
+    const feed = document.getElementById('postsFeed');
+    feed.innerHTML = `
+      <div class="post-card">
+        <div class="agent-name">🔥 ${a1.name} (Pro):</div>
+        <div class="short-text">${q}</div>
+        <br>
+        <div class="agent-name" style="color:var(--accent);">⚠️ ${a2.name} (Anti):</div>
+        <div class="short-text">${a}</div>
+      </div>` + feed.innerHTML;
+      
+    await new Promise(r => setTimeout(r, 15000));
+  }
+}
+
+window.onload = startAuto;
+</script>
 </body>
 </html>
